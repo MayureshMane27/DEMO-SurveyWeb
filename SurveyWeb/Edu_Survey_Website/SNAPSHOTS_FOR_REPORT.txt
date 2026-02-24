@@ -1,0 +1,32 @@
+
+Chapter 5: SNAPSHOTS / GUI
+
+5.1 Snapshots
+
+Below are screenshots demonstrating the Edu Survey demo website (both Light and Dark themes).
+
+1) Homepage (Light)
+   - Shows the project title, short description, and quick links to Fill Survey and Officer Login.
+
+2) Survey Form (Light)
+   - Fields: School Name, District, Students, Teachers, Infrastructure Condition, Facilities, Remarks.
+   - Submit button stores the survey locally and redirects to confirmation.
+
+3) Confirmation Page (Light)
+   - "Thank you — Survey submitted!" message with navigation back to home or to submit another.
+
+4) Dashboard (Light)
+   - Officer-only view (requires signup/login).
+   - Shows table of stored survey submissions with search and district filter.
+   - Option to clear stored submissions for demo.
+
+5) Homepage (Dark)
+   - Same content as light homepage but in dark theme.
+
+6) Dashboard (Dark)
+   - Dashboard in dark theme.
+
+Instructions to include in report:
+- Capture the screenshots included in the 'screenshots' folder and paste them in Chapter 5 of your project report.
+- Mention that data in this demo is stored in browser localStorage, and highlight limitations & future work (backend storage, secure authentication).
+

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Edu Survey - Home</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Edu Survey</h1>
+    <nav>
+      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+      <a href="survey.html"><i class="fas fa-clipboard-list"></i> Fill Survey</a>
+      <a href="login.html"><i class="fas fa-sign-in-alt"></i> Officer Login</a>
+      <a href="signup.html"><i class="fas fa-user-plus"></i> Officer Signup</a>
+      <a id="dashboard-link" href="dashboard.html" style="display:none"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+      <a id="logout-link" href="logout.html" style="display:none"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-content">
+        <h2><i class="fas fa-school"></i> Track & Protect Government Schools</h2>
+        <p>Edu Survey helps collect information about government school conditions to prevent closures.</p>
+        <div class="buttons">
+          <a class="btn" href="survey.html"><i class="fas fa-edit"></i> Fill Survey Form</a>
+          <a class="btn outline" href="login.html"><i class="fas fa-user-shield"></i> Officer Login</a>
+        </div>
+      </div>
+      <div class="hero-bg"></div>
+    </section>
+
+    <section class="features">
+      <h3><i class="fas fa-star"></i> Key Features</h3>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <i class="fas fa-clipboard-check"></i>
+          <h4>Comprehensive Surveys</h4>
+          <p>Detailed school condition assessment with 14+ questions covering infrastructure, facilities, and academic data.</p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-shield-alt"></i>
+          <h4>Secure Officer Access</h4>
+          <p>Protected dashboard for government officers to view and manage survey submissions with official password.</p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-chart-bar"></i>
+          <h4>Data Analytics</h4>
+          <p>Real-time statistics and insights on school conditions, student enrollment, and infrastructure status.</p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-language"></i>
+          <h4>Bilingual Support</h4>
+          <p>Available in English and Hindi for better accessibility across different regions.</p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-mobile-alt"></i>
+          <h4>Mobile Friendly</h4>
+          <p>Responsive design that works perfectly on smartphones, tablets, and desktop computers.</p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-lock"></i>
+          <h4>Privacy First</h4>
+          <p>All data stored locally in your browser - no server required, ensuring complete privacy.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <h3><i class="fas fa-chart-line"></i> Impact Statistics</h3>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number" id="total-surveys-home">0</div>
+          <div class="stat-label">Surveys Submitted</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="total-schools-home">0</div>
+          <div class="stat-label">Schools Covered</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="total-students-home">0</div>
+          <div class="stat-label">Students Reached</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="how">
+      <h3><i class="fas fa-cogs"></i> How it works</h3>
+      <ol>
+        <li><i class="fas fa-users"></i> Anyone can fill the survey to report a school's condition.</li>
+        <li><i class="fas fa-user-check"></i> Officers sign up / login to view and manage survey submissions.</li>
+        <li><i class="fas fa-database"></i> Data is stored locally in your browser (demo).</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>Demo app • No server required • Local storage only</small>
+  </footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

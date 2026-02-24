@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Edu Survey - Dashboard</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Edu Survey</h1>
+    <nav>
+      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+      <a href="survey.html"><i class="fas fa-clipboard-list"></i> Fill Survey</a>
+      <a href="login.html"><i class="fas fa-sign-in-alt"></i> Officer Login</a>
+      <a href="signup.html"><i class="fas fa-user-plus"></i> Officer Signup</a>
+      <a id="dashboard-link" href="dashboard.html" style="display:none"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+      <a id="logout-link" href="logout.html" style="display:none"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h2><i class="fas fa-chart-line"></i> Officer Dashboard</h2>
+
+    <div class="summary-cards">
+      <div class="card">
+        <i class="fas fa-clipboard-list"></i>
+        <div>
+          <h3 id="total-surveys">0</h3>
+          <p>Total Surveys</p>
+        </div>
+      </div>
+      <div class="card">
+        <i class="fas fa-school"></i>
+        <div>
+          <h3 id="total-schools">0</h3>
+          <p>Schools Reported</p>
+        </div>
+      </div>
+      <div class="card">
+        <i class="fas fa-users"></i>
+        <div>
+          <h3 id="total-students">0</h3>
+          <p>Total Students</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input id="search-input" placeholder="Search by school or district" />
+      <select id="filter-district" aria-label="Filter by district"><option value="">All districts</option></select>
+      <button id="clear-storage" class="btn outline"><i class="fas fa-trash"></i> Clear All Submissions</button>
+    </div>
+
+    <div id="table-wrap">
+      <table id="survey-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>School</th>
+            <th>District</th>
+            <th>Students</th>
+            <th>Teachers</th>
+            <th>Condition</th>
+            <th>Facilities</th>
+            <th>Remarks</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <small>Demo app • Local storage • Only visible after login</small>
+  </footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

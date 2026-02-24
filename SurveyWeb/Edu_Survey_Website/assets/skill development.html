@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Skill Development & Coding Literacy</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f0f2f5;
+        }
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px #ccc;
+        }
+        h1 { /* New style for the main home page title */
+            color: #004aad;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        h2 {
+            color: #004aad;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+    
+        /* Form & Button Styles */
+        input[type="email"], input[type="password"], select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+        button {
+            background-color: #004aad;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px;
+            width: 100%;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #003377;
+        }
+
+        /* Media & List Styles */
+        video, iframe {
+            display: block;
+            margin: 20px auto;
+            max-width: 100%;
+            border-radius: 8px;
+        }
+        ul {
+            list-style-type: square;
+            padding-left: 20px;
+        }
+        .syllabus-video {
+            margin-top: 10px;
+        }
+
+        /* Quiz & Utility Styles */
+        .hidden {
+            display: none;
+        }
+        .quiz-question {
+            margin-bottom: 20px;
+        }
+        .quiz-options label {
+            display: block;
+            margin: 5px 0;
+            cursor: pointer;
+        }
+        .result {
+            font-weight: bold;
+            font-size: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="home-screen">
+        <h1>Skill development and Coding Literacy</h1>
+        <h2 style="margin-top: 0;">Your Path to Coding Literacy 🚀</h2>
+        <p style="text-align: center; margin-bottom: 30px;">
+            Unlock your potential with structured syllabus, curated video tutorials, and knowledge tests in C and C++. Click below to get started!
+        </p>
+        <p style="text-align: left ; margin-bottom: 20px;">
+            Contact us: makarandkanase@gmail.com<br>
+            Phone no: 9370076486
+        </p>
+        <button onclick="goToLogin()">Go for login</button>
+    </div>
+
+    <div class="container hidden" id="login-screen">
+        <h2>Login</h2>
+        <input type="email" id="email" placeholder="Enter your age" required />
+        <input type="password" id="password" placeholder="Enter your password" required />
+        <button onclick="login()">Login</button>
+    </div>
+
+    <div class="container hidden" id="video-screen">
+        <h2>Welcome! Here's how to use the website</h2>
+        <video controls>
+            <source src="https://www.youtube.com/embed/irqbmMNs2Bo" type="video/mp4" />
+            Your browser does not support the video tag.
+        </video>
+        <button onclick="goToLanguage()">Proceed to Language Selection</button>
+    </div>
+
+    <div class="container hidden" id="language-screen">
+        <h2>Select Your Language</h2>
+        <select id="language-select">
+            <option value="" disabled selected>Choose a language</option>
+            <option value="c">C Programming</option>
+            <option value="cpp">C++ Programming</option>
+        </select>
+        <button onclick="showSyllabus()">Show Syllabus</button>
+    </div>
+
+    <div class="container hidden" id="syllabus-screen">
+        <h2 id="lang-title"></h2>
+        <h3>Syllabus:</h3>
+        <ul id="syllabus-list"></ul>
+        <h3>Related Videos:</h3>
+        <div id="video-list"></div>
+        <button id="start-test-btn" class="hidden" onclick="startTest()">Start Test</button>
+        <button onclick="restart()">Back to Language Selection</button>
+    </div>
+
+    <div class="container hidden" id="quiz-screen">
+        <h2>Test your knowledge</h2>
+        <form id="quiz-form"></form>
+        <div class="result hidden" id="quiz-result"></div>
+        <button id="submit-test-btn" onclick="submitTest()">Submit Test</button>
+        <button id="quiz-back-btn" class="hidden" onclick="backToLanguage()">Back to Language Selection</button>
+    </div>
+
+    <script>
+        // NEW FUNCTION: Go to Login
+        function goToLogin() {
+            document.getElementById('home-screen').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+        }
+
+        // Login function (Modified to hide home-screen on successful login)
+        function login() {
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value.trim();
+            if (!email || !password) {
+                alert('Please enter email and password.');
+                return;
+            }
+            // Ensure login screen is hidden before showing video screen
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('video-screen').classList.remove('hidden');
+        }
+
+        // Go to language screen
+        function goToLanguage() {
+            document.getElementById('video-screen').classList.add('hidden');
+            document.getElementById('language-screen').classList.remove('hidden');
+        }
+
+        // Syllabus data (No change)
+        const syllabuses = {
+            c: {
+                title: "C Programming",
+                syllabus: ["Introduction to C", "Variables and Data Types", "Operator", "Array", "Structure", "Functions", "Pointers", "Dynamic memory allocation"],
+                videos: [
+                    { title: "Introduction to C Programming", url: "https://www.youtube.com/embed/C5GCFEMcIGQ" },
+                    { title: "Variables and Data type", url: "https://www.youtube.com/embed/EcUGDTs4RyY" },
+                    { title: "Operator", url: "https://www.youtube.com/embed/ky7_ZoAEX2g" },
+                    { title: "Array", url: "https://www.youtube.com/embed/Gn7PGIEJejs" },
+                    { title: "String", url: "https://www.youtube.com/embed/bk-Bw7jzZK4" },
+                    { title: "Structure", url: "https://www.youtube.com/embed/5L82edWRiIQ" },
+                    { title: "Functions", url: "https://www.youtube.com/embed/y1Q8VfgDX4c" },
+                    { title: "Pointers", url: "https://www.youtube.com/embed/lYJdFbkgMME" },
+                    { title: "Dynamic memory allocation", url: "https://www.youtube.com/embed/Vpa_mGNiIPo" }
+                ],
+                test: [
+                    { question: "Which header file is required for printf in C?", options: ["<stdio.h>", "<conio.h>", "<stdlib.h>", "<string.h>"], answer: "<stdio.h>" },
+                    { question: "What is the correct syntax to declare a pointer in C?", options: ["int ptr;", "int *ptr;", "ptr int;", "*int ptr;"], answer: "int *ptr;" },
+                    { question: "Who is founder of C language?", options: ["James Gosling","Dennis Ritchie","Bjarne Stroustrup","Guido van Rossum"], answer: "Dennis Ritchie" },
+                    { question: "C language was developed at _____.", options: ["Bell Labs","MIT","Stanford","Harvard"], answer: "Bell Labs" },
+                    { question:"Which of the following operators has the highest precedence in C?",options:["+","*","()","="],answer:"()"},
+                    { question: "What is the size of int data type in C (on most 32-bit systems)?", options: ["2 bytes","4 bytes","8 bytes","1 byte"], answer: "4 bytes" },
+                    { question: "Which of the following is a valid variable name in C?", options: ["2var","var_name","int","$value"], answer: "var_name" },
+                    { question:"questions of c program for test ?",options:["stdio.h"," string.h"," conio.h"," void main"],answer:"string.h"},
+                    { question:"What is the default value of an uninitialized local variable in C?",options:["0","Garbage value ","NULL","-1"],answer:"Garbage value"},
+                    { question: "Which of the following is true?", options: ["gets() doesn't do array bound testing and should not used","fgets() should be used in place of gets() only for files, otherwise gets() is fine", "gets() cannot read strings with spaces", "None of the above"], answer:"gets() doesn't do array bound testing and should not used"}
+                ]
+            },
+            cpp: {
+                title: "C++ Programming",
+                syllabus: ["Introduction to C++", "Functions in C++", "Classes and Objects", "Constructor and Destructor", "Inheritance", "Polymorphism", "File handling"],
+                videos: [
+                    { title: "Introduction to C++", url: "https://www.youtube.com/embed/dCNSDeeKCfs" },
+                    { title: "Functions in C++", url: "https://www.youtube.com/embed/QP_dA2E9E_w" },
+                    { title: "Classes and Objects", url: "https://www.youtube.com/embed/x8T0eSPeydA" },
+                    { title: "Constructor and Destructor", url: "https://www.youtube.com/embed/ekBIjEar3Vk" },
+                    { title: "Inheritance", url: "https://www.youtube.com/embed/wFokNtupiO8" },
+                    { title: "Polymorphism", url: "https://www.youtube.com/embed/YopuPl0iIWs" },
+                    { title: "File handling", url: "https://www.youtube.com/embed/OJ8KYsaneZM" }
+                ],
+                test: [
+                    { question: "Which keyword is used to define a class in C++?", options: ["class", "struct", "object", "define"], answer: "class" },
+                    { question: "What feature allows multiple functions with the same name in C++?", options: ["Function Overloading", "Inheritance", "Polymorphism", "Encapsulation"], answer: "Function Overloading" },
+                    { question: "Which of the following is the correct way to create an object of a class in C++?", options: ["ClassName obj", "object ClassName", "ClassName::obj", "new ClassName obj"], answer: "ClassName obj" },
+                    { question:"Which of the following is used for dynamic memory allocation in C++?",options:["malloc()"," new","allocate()","create()"],answer:"new"},
+                    { question:"Which keyword is used to prevent a class from being inherited?",options:["virtual","final","abstract","const"],answer:"final"},
+                    { question:"What is the size of an int in most C++ compilers?",options:["2 bytes","4 bytes","8 bytes","1 bytes"],answer:"4 bytes"},
+                    { question:"What is the default return type of a C++ function if none is specified?",options:["int","void","float","double"],answer:"int"},
+                    { question:"Which of the following is used to create an array of objects?",options:["class arr[5];","object arr[5];"," Object arr[5];","Object arr;"],answer:" Object arr[5"},
+                    { question:"Which feature allows a function to have the same name but different parameters?",options:["Operator Overloading"," Function Overloading"," Virtual Function","Polymorphism"],answer:"Function Overloading"},
+                    { question: "What is the purpose of the virtual keyword in C++?", options: ["To prevent a class from being inherited", "To define a function that can be overridden in derived classes", "To indicate a class is abstract", "To define a constant function"], answer: "To define a function that can be overridden in derived classes" }
+                ]
+            }
+        };
+        let currentLang = null;
+
+        // Show syllabus (No change)
+        function showSyllabus() {
+            const lang = document.getElementById('language-select').value;
+            if (!lang) {
+                alert('Please select a language.');
+                return;
+            }
+            currentLang = lang;
+            const data = syllabuses[lang];
+
+            document.getElementById('language-screen').classList.add('hidden');
+            document.getElementById('syllabus-screen').classList.remove('hidden');
+            document.getElementById('lang-title').innerText = data.title;
+
+            // Show syllabus list
+            const list = document.getElementById('syllabus-list');
+            list.innerHTML = '';
+            data.syllabus.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                list.appendChild(li);
+            });
+
+            // Show videos
+            const videosDiv = document.getElementById('video-list');
+            videosDiv.innerHTML = '';
+            data.videos.forEach(video => {
+                const vidTitle = document.createElement('h4');
+                vidTitle.textContent = video.title;
+
+                let mediaElement = document.createElement('iframe');
+                mediaElement.src = video.url;
+                mediaElement.width = "500";
+                mediaElement.height = "300";
+                mediaElement.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+                mediaElement.allowFullscreen = true;
+
+                const container = document.createElement('div');
+                container.classList.add('syllabus-video');
+                container.appendChild(vidTitle);
+                container.appendChild(mediaElement);
+
+                videosDiv.appendChild(container);
+            });
+
+            document.getElementById('start-test-btn').classList.remove('hidden');
+        }
+
+        // Restart (No change)
+        function restart() {
+            document.getElementById('syllabus-screen').classList.add('hidden');
+            document.getElementById('language-screen').classList.remove('hidden');
+        }
+
+        // Start test (No change)
+        function startTest() {
+            document.getElementById('syllabus-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('submit-test-btn').classList.remove('hidden');
+            document.getElementById('quiz-back-btn').classList.add('hidden');
+            buildQuiz();
+        }
+
+        // Build quiz (No change)
+        function buildQuiz() {
+            const quizForm = document.getElementById('quiz-form');
+            quizForm.innerHTML = '';
+            const testQuestions = syllabuses[currentLang].test;
+
+            testQuestions.forEach((q, index) => {
+                const div = document.createElement('div');
+                div.classList.add('quiz-question');
+
+                const question = document.createElement('p');
+                question.textContent = (index + 1) + ". " + q.question;
+                div.appendChild(question);
+
+                const optionsDiv = document.createElement('div');
+                optionsDiv.classList.add('quiz-options');
+
+                q.options.forEach(option => {
+                    const label = document.createElement('label');
+                    const input = document.createElement('input');
+                    input.type = 'radio';
+                    input.name = 'question' + index;
+                    input.value = option;
+                    label.appendChild(input);
+                    label.appendChild(document.createTextNode(option));
+                    optionsDiv.appendChild(label);
+                });
+
+                div.appendChild(optionsDiv);
+                quizForm.appendChild(div);
+            });
+        }
+
+        // Submit test (No change)
+        function submitTest() {
+            const testQuestions = syllabuses[currentLang].test;
+            let score = 0;
+            let allAnswered = true;
+
+            for (let i = 0; i < testQuestions.length; i++) {
+                const selected = document.querySelector('input[name="question' + i + '"]:checked');
+                if (!selected) {
+                    allAnswered = false;
+                    break;
+                }
+                if (selected.value === testQuestions[i].answer) {
+                    score++;
+                }
+            }
+
+            if (!allAnswered) {
+                alert('Please answer all questions before submitting.');
+                return;
+            }
+
+            const resultDiv = document.getElementById('quiz-result');
+            resultDiv.innerText = `You scored ${score} out of ${testQuestions.length}`;
+            resultDiv.classList.remove('hidden');
+
+            document.getElementById('submit-test-btn').classList.add('hidden');
+            document.getElementById('quiz-back-btn').classList.remove('hidden');
+        }
+
+        // Back to language (No change)
+        function backToLanguage() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('language-screen').classList.remove('hidden');
+        }
+    </script>
+
+</body>
+</html>

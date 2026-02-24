@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Edu Survey - Survey Form</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Edu Survey</h1>
+    <nav>
+      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+      <a href="survey.html"><i class="fas fa-clipboard-list"></i> Fill Survey</a>
+      <a href="login.html"><i class="fas fa-sign-in-alt"></i> Officer Login</a>
+      <a href="signup.html"><i class="fas fa-user-plus"></i> Officer Signup</a>
+      <a id="dashboard-link" href="dashboard.html" style="display:none"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+      <a id="logout-link" href="logout.html" style="display:none"><i class="fas fa-sign-out-alt"></i> Logout</a>
+      <button id="language-toggle" class="btn outline small"><i class="fas fa-language"></i> EN</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h2><i class="fas fa-clipboard-check"></i> School Survey Form</h2>
+    <form id="survey-form" class="form">
+      <label>School Name
+        <input required name="schoolName" type="text" />
+      </label>
+
+      <label>District / Taluka
+        <input required name="district" type="text" />
+      </label>
+
+      <label>Total Students
+        <input required name="students" type="number" min="0" />
+      </label>
+
+      <label>Total Teachers
+        <input required name="teachers" type="number" min="0" />
+      </label>
+
+      <label>Infrastructure Condition
+        <select name="infrastructure">
+          <option>Good</option>
+          <option>Average</option>
+          <option>Poor</option>
+        </select>
+      </label>
+
+      <label>School Type
+        <select name="schoolType">
+          
+          <option>Private</option>
+          <option>Government Aided</option>
+        </select>
+      </label>
+
+      <label>School Level
+        <select name="schoolLevel">
+          <option>Primary (1-5)</option>
+          <option>Secondary (6-10)</option>
+          <option>Higher Secondary (11-12)</option>
+          <option>All Levels</option>
+        </select>
+      </label>
+
+      <label>Number of Classrooms
+        <input required name="classrooms" type="number" min="1" />
+      </label>
+
+      <label>Electricity Availability
+        <select name="electricity">
+          <option>24/7</option>
+          <option>Partial (few hours)</option>
+          <option>No Electricity</option>
+        </select>
+      </label>
+
+      <label>Internet Connectivity
+        <select name="internet">
+          <option>Available</option>
+          <option>Not Available</option>
+          <option>Intermittent</option>
+        </select>
+      </label>
+
+      <fieldset>
+        <legend>Facilities Available</legend>
+        <label><input type="checkbox" name="facilities" value="Library" /> Library</label>
+        <label><input type="checkbox" name="facilities" value="Playground" /> Playground</label>
+        <label><input type="checkbox" name="facilities" value="Drinking Water" /> Drinking Water</label>
+        <label><input type="checkbox" name="facilities" value="Toilet" /> Toilet</label>
+        <label><input type="checkbox" name="facilities" value="Computer Lab" /> Computer Lab</label>
+        <label><input type="checkbox" name="facilities" value="Science Lab" /> Science Lab</label>
+        <label><input type="checkbox" name="facilities" value="Medical Room" /> Medical Room</label>
+       
+      </fieldset>
+
+      <label>Student Attendance Rate (%)
+        <input required name="attendance" type="number" min="0" max="100" />
+      </label>
+
+      <label>Teacher Qualification Level
+        <select name="teacherQualification">
+          <option>Graduate</option>
+          <option>Post Graduate</option>
+          <option>PhD</option>
+          <option>Mixed</option>
+        </select>
+      </label>
+
+      <fieldset>
+        <legend>Lack of Students</legend>
+        <label>Primary Reason for Low Student Numbers
+          <select name="lackStudentsReason">
+            <option value="">Select Reason</option>
+            <option>Low Enrollment</option>
+            <option>Student Migration</option>
+            <option>Economic Factors</option>
+            <option>Lack of Awareness</option>
+            <option>Competition from Other Schools</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>Additional Details
+          <textarea name="lackStudentsDetails" rows="2" placeholder="Provide more details if applicable..."></textarea>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Lack of Facilities</legend>
+        <label><input type="checkbox" name="lackFacilities" value="No Library" /> No Library</label>
+        <label><input type="checkbox" name="lackFacilities" value="No Playground" /> No Playground</label>
+        
+        <label><input type="checkbox" name="lackFacilities" value="No Drinking Water" /> No Drinking Water</label>
+        <label><input type="checkbox" name="lackFacilities" value="No Toilets" /> No Toilets</label>
+        <label><input type="checkbox" name="lackFacilities" value="No Computer Lab" /> No Computer Lab</label>
+        <label><input type="checkbox" name="lackFacilities" value="No Science Lab" /> No Science Lab</label>
+        <label><input type="checkbox" name="lackFacilities" value="No Medical Room" /> No Medical Room</label>
+        
+        <label><input type="checkbox" name="lackFacilities" value="Poor Electricity" /> Poor Electricity</label>
+        <label><input type="checkbox" name="lackFacilities" value="No Internet" /> No Internet</label>
+      </fieldset>
+
+      <label>Remarks
+        <textarea name="remarks" rows="3" placeholder="Any additional comments or observations..."></textarea>
+      </label>
+
+      <div class="form-actions">
+        <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> Submit Survey</button>
+        <a class="btn outline" href="index.html"><i class="fas fa-times"></i> Cancel</a>
+      </div>
+    </form>
+  </main>
+
+  <footer class="footer">
+    <small>Demo app • Local storage</small>
+  </footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
